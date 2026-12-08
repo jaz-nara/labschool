@@ -69,8 +69,9 @@ input:focus { border-color:var(--navy); }
 .idea .no { flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--navy-soft); color:var(--navy); font:800 16px var(--display); }
 .idea input { padding:11px 12px; font-size:16px; border-radius:14px; }
 .star { flex:none; width:46px; height:46px; border-radius:14px; border:3px solid var(--line); background:#fff; font-size:22px; cursor:pointer; filter:grayscale(1); opacity:.5; transition:all .25s var(--spring); -webkit-tap-highlight-color:transparent; }
-.star.on { filter:none; opacity:1; background:var(--yellow); border-color:var(--yellow-deep); transform:scale(1.08) rotate(-8deg); box-shadow:0 4px 0 var(--yellow-deep); }
-.idea.fav input { border-color:var(--yellow-deep); background:#FFFBE0; }
+.star.on { filter:none; opacity:1; background:var(--navy); border-color:var(--navy); transform:scale(1.1) rotate(-8deg); box-shadow:0 4px 0 var(--navy-deep); }
+.idea.fav input { border-color:var(--navy); background:var(--navy-soft); }
+.idea.fav .no { background:var(--navy); color:var(--yellow); }
 .counter { position:sticky; bottom:12px; z-index:5; }
 .counter .bar { display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--navy); color:#fff; border-radius:20px; padding:10px 12px 10px 18px; box-shadow:0 7px 0 var(--navy-deep); }
 .counter .bar .n { font:800 26px var(--display); color:var(--yellow); }
@@ -82,7 +83,7 @@ input:focus { border-color:var(--navy); }
 /* success */
 .big-n { font:800 76px/1 var(--display); color:var(--navy); text-align:center; }
 .fav-card { margin-top:14px; border-radius:24px; padding:18px; text-align:center; background:var(--yellow); border:3px solid var(--yellow-deep); box-shadow:0 8px 0 #B08E00; }
-.fav-card .k { font-size:12px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:var(--navy-deep); }
+.fav-card .k { display:inline-flex; align-items:center; gap:6px; padding:5px 12px 5px 8px; border-radius:999px; background:var(--navy); color:#fff; font-size:12px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
 .fav-card h3 { font-size:26px; margin-top:6px; }
 .go { margin-top:18px; text-align:center; font:800 22px var(--display); color:var(--green-deep); animation:pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { transform:scale(1.05); } }
@@ -212,7 +213,7 @@ p, li, .item, .item * { text-wrap:pretty; }
       <div class="ideas" id="ideas"></div>
     </div>
     <div class="counter">
-      <div class="bar"><div class="cw"><span class="n" id="cnt">0</span><span class="t">ide<br>terkumpul</span></div><button class="btn" id="sendBtn" disabled>Kirim ⭐</button></div>
+      <div class="bar"><div class="cw"><span class="n" id="cnt">0</span><span class="t">ide<br>terkumpul</span></div><button class="btn" id="sendBtn" disabled>Kirim ➜</button></div>
       <div class="need" id="need"></div>
     </div>
     <div class="err" id="sendErr"></div>
@@ -378,7 +379,7 @@ $('sendBtn').onclick = async () => {
     $('sendErr').textContent = msg; $('sendErr').classList.add('on');
     if (r.error === 'closed') { INFO.mode = r.mode; setTimeout(route, 1500); }
   } catch (e) { $('sendErr').textContent = 'Koneksi bermasalah. Coba tekan Kirim lagi.'; $('sendErr').classList.add('on'); }
-  $('sendBtn').textContent = 'Kirim ⭐'; refresh();
+  $('sendBtn').textContent = 'Kirim ➜'; refresh();
 };
 function showDone(d, party) {
   $('dTeam').textContent = d.team; $('dFav').textContent = d.fav; show('vDone');
