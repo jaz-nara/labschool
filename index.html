@@ -74,6 +74,7 @@ input:focus { border-color:var(--navy); }
 .counter { position:sticky; bottom:12px; z-index:5; }
 .counter .bar { display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--navy); color:#fff; border-radius:20px; padding:10px 12px 10px 18px; box-shadow:0 7px 0 var(--navy-deep); }
 .counter .bar .n { font:800 26px var(--display); color:var(--yellow); }
+.counter .cw { display:flex; align-items:center; gap:8px; }
 .counter .bar .t { font-size:13px; font-weight:800; opacity:.9; line-height:1.2; }
 .counter .btn { width:auto; margin:0; padding:11px 18px; font-size:18px; box-shadow:0 5px 0 var(--yellow-deep); }
 .need { font-size:13px; font-weight:800; color:var(--red-deep); text-align:center; margin-top:8px; min-height:18px; }
@@ -117,7 +118,8 @@ input:focus { border-color:var(--navy); }
 .promo { text-align:center; background:var(--navy); color:#fff; border-color:#242067; box-shadow:0 8px 0 #171344; }
 .promo img.logo { height:30px; margin:4px auto 10px; display:block; }
 .promo p { color:rgba(255,255,255,.88); font-size:15px; }
-.promo .row { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+.promo .row { display:grid; grid-template-columns:1fr; gap:8px; margin:14px auto 0; max-width:300px; }
+.promo a { white-space:nowrap; text-align:center; }
 .promo a { text-decoration:none; padding:10px 14px; border-radius:14px; font-weight:900; font-size:14px; }
 .promo a.y { background:var(--yellow); color:var(--navy); box-shadow:0 5px 0 var(--yellow-deep); }
 .promo a.w { background:rgba(255,255,255,.14); color:#fff; }
@@ -148,7 +150,8 @@ footer { text-align:center; font-size:12px; font-weight:700; color:var(--ink-fai
   .promo .row a { box-shadow:none; }
 }
 /* no lonely last words: short lines balance, paragraphs avoid orphans */
-h1, h2, h3, .event, .date, label, .btn, .hint, .muted, .err, .tag, small, b, strong { text-wrap:balance; }
+body { text-wrap:balance; }
+input, textarea { text-wrap:wrap; }
 p, li, .item, .item * { text-wrap:pretty; }
 .event .seg { display:inline-block; }
 /* level filter: always one tidy row (2 x 2 on very small phones) */
@@ -209,7 +212,7 @@ p, li, .item, .item * { text-wrap:pretty; }
       <div class="ideas" id="ideas"></div>
     </div>
     <div class="counter">
-      <div class="bar"><div><span class="n" id="cnt">0</span> <span class="t">ide<br>terkumpul</span></div><button class="btn" id="sendBtn" disabled>Kirim ⭐</button></div>
+      <div class="bar"><div class="cw"><span class="n" id="cnt">0</span><span class="t">ide<br>terkumpul</span></div><button class="btn" id="sendBtn" disabled>Kirim ⭐</button></div>
       <div class="need" id="need"></div>
     </div>
     <div class="err" id="sendErr"></div>
@@ -387,7 +390,7 @@ function showDone(d, party) {
 
 /* ---------- results ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const LEVELS = [['Mudah', 'Bisa mulai minggu ini', '🟢'], ['Sedang', 'Perlu latihan atau portofolio dulu', '🟡'], ['Sulit', 'Butuh keahlian profesional', '🔴']];
+const LEVELS = [['Mudah', 'Bisa mulai minggu ini', '🟢'], ['Sedang', 'Perlu latihan dulu', '🟡'], ['Sulit', 'Butuh keahlian khusus', '🔴']];
 async function loadResults() {
   show('vLoad');
   let r; try { r = await api({ action: 'results', password: PASS }); } catch (e) { return show('vOff'); }
