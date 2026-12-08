@@ -23,7 +23,7 @@
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { -webkit-text-size-adjust:100%; }
-body { font-family:var(--body); color:var(--ink); min-height:100vh; overflow-x:hidden; overflow-wrap:anywhere; background-color:var(--canvas);
+body { font-family:var(--body); color:var(--ink); min-height:100vh; overflow-x:hidden; overflow-wrap:break-word; background-color:var(--canvas);
   background-image:radial-gradient(circle at 2px 2px, rgba(46,44,139,.07) 1.6px, transparent 0), radial-gradient(700px 500px at 100% -10%, rgba(255,225,0,.22), transparent 60%), radial-gradient(700px 600px at -10% 110%, rgba(142,202,230,.25), transparent 60%);
   background-size:24px 24px, auto, auto; background-attachment:fixed; }
 .hero { position:relative; overflow:hidden; color:#fff; padding:22px 20px 70px; text-align:center;
@@ -147,6 +147,14 @@ footer { text-align:center; font-size:12px; font-weight:700; color:var(--ink-fai
   .promo { box-shadow:none; break-inside:avoid; }
   .promo .row a { box-shadow:none; }
 }
+/* no lonely last words: short lines balance, paragraphs avoid orphans */
+h1, h2, h3, .event, .date, label, .btn, .hint, .muted, .err, .tag, small, b, strong { text-wrap:balance; }
+p, li, .item, .item * { text-wrap:pretty; }
+.event .seg { display:inline-block; }
+/* level filter: always one tidy row (2 x 2 on very small phones) */
+.chips { display:grid; grid-auto-flow:column; grid-auto-columns:max-content; justify-content:center; gap:8px; }
+.chip { white-space:nowrap; padding:7px 12px; font-size:14px; }
+@media (max-width:370px) { .chips { grid-auto-flow:row; grid-template-columns:repeat(2, max-content); } }
 </style>
 </head>
 <body>
@@ -294,7 +302,7 @@ async function start() {
   if (API_URL.startsWith('PASTE')) { $('offMsg').textContent = 'Halaman belum disambungkan ke Google Sheet (API_URL belum diisi).'; return show('vOff'); }
   try { INFO = await api({ action: 'info' }); } catch (e) { return show('vOff'); }
   if (!INFO.ok) return show('vOff');
-  $('hEvent').textContent = INFO.event || ' ';
+  $('hEvent').innerHTML = (INFO.event || ' ').split(/\s*·\s*/).map(x => `<span class="seg">${esc(x)}</span>`).join(' · ');
   $('hDate').textContent = INFO.date || '';
   const t = (INFO.title || 'Bank Ide Jasa').split(' ');
   $('hTitle').innerHTML = t.length > 1 ? esc(t.slice(0, -1).join(' ')) + ' <span>' + esc(t[t.length - 1]) + '</span>' : esc(t[0]);
